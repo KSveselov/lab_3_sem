@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Счётчик и список дел</title>
+    <link rel="icon" href="./todo-icon.png" type="image/png">
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/vue@3.5.26/dist/vue.global.prod.js"></script>
+    <script defer src="./script.js"></script>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <header>
+            <img :src="taskIcon" alt="" width="50" height="50">
+            <h1>Счётчик и список дел</h1>
+        </header>
+
+        <main>
+            <section class="counter" aria-labelledby="counter-title">
+                <h2 id="counter-title">Счётчик</h2>
+                <div class="counter-controls">
+                    <button type="button" aria-label="Уменьшить" @click="count--">−</button>
+                    <output aria-label="Значение счётчика">{{ count }}</output>
+                    <button type="button" aria-label="Увеличить" @click="count++">+</button>
+                </div>
+                <button type="button" :disabled="count === 0" @click="count = 0">Сбросить</button>
+            </section>
+
+            <section class="todo" aria-labelledby="tasks-title">
+                <h2 id="tasks-title">Список дел</h2>
+
+                <template v-if="tasks.length">
+                    <ul class="container">
+                        <li v-for="task in tasks" :key="task.id" class="item"
+                            :class="{ completed: task.done }" @click="task.done = !task.done">
+                            <label class="item-label" @click.stop>
+                                <input type="checkbox" v-model="task.done">
+                                <span>{{ task.title }}</span>
+                            </label>
+                            <button class="delete-btn" type="button" @click.stop="removeTask(task.id)"
+                                :aria-label="`Удалить задачу «${task.title}»`">Удалить</button>
+                        </li>
+                    </ul>
+                    <div class="progress">
+                        <progress :value="completedCount" :max="tasks.length" aria-label="Выполнение задач"></progress>
+                        <p aria-live="polite">Выполнено {{ completedCount }} из {{ tasks.length }}</p>
+                    </div>
+                </template>
+                <p v-else class="empty-state" role="status">Список пуст. Добавьте первую задачу.</p>
+
+                <form id="todo-form" @submit.prevent="addTask">
+                    <input id="todo-input" type="text" v-model.trim="taskTitle" aria-label="Новая задача"
+                        placeholder="Добавьте задачу" maxlength="120" autocomplete="off" required>
+                    <button type="submit" :disabled="!taskTitle">Добавить</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>Лабораторная работа № 9</p>
+        </footer>
+    </div>
+</body>
+</html>
