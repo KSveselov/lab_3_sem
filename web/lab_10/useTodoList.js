@@ -18,10 +18,7 @@ function readTasks() {
     }
 
     const tasks = JSON.parse(saved);
-    if (!Array.isArray(tasks) || !tasks.every(task =>
-        task && Number.isSafeInteger(task.id) && task.id > 0 &&
-        isValidTitle(task.title) && typeof task.done === 'boolean'
-    ) || new Set(tasks.map(task => task.id)).size !== tasks.length) {
+    if (tasks === null) {
         throw new Error('Некорректный формат сохранённых задач');
     }
 
@@ -38,7 +35,7 @@ export function useTodoList() {
         storageError.value = 'Не удалось загрузить сохранённые задачи.';
     }
 
-    const remainingCount = computed(() => tasks.value.filter(task => !task.done).length);
+    const doneCount = computed(() => tasks.value.filter(task => task.done).length);
 
     watch(tasks, currentTasks => {
         try {
@@ -87,5 +84,5 @@ export function useTodoList() {
         }
     }
 
-    return { tasks, remainingCount, storageError, addTask, toggleTask, editTask, removeTask };
+    return { tasks, doneCount, storageError, addTask, toggleTask, editTask, removeTask };
 }

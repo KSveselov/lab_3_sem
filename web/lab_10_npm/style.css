@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: #F3F6FC;
+}
+
+#app {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    flex: 1;
+    gap: 12px;
+    padding-block: 12px 20px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5vh 1vw;
+    min-width: 100%;
+    background-color:  #eaf2ff;
+    border-bottom: 5px solid #dce4f0;
+}
+
+.todo {
+    width: 100%;
+    max-width: 610px;
+}
+
+.todo h2 {
+    margin-inline: 5px;
+}
+
+.container {
+    width: calc(100% - 10px);
+    max-width: 600px;
+    margin: 5px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1vh;
+    padding: 1vh 0;
+    list-style: none;
+}
+
+.item {
+    min-width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #ffffff;
+    border: 1px solid #dce4f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgb(30 41 59 / 6%);
+    transition: border-color 0.2s, background-color 0.2s;
+    cursor: pointer;
+}
+
+.item:hover {
+    border-color: #087cfa;
+}
+
+.item-label input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #087cfa;
+    cursor: pointer;
+}
+
+.item-label {
+    display: flex;
+    flex: 1 1 160px;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.item-label span {
+    color: #1e293b;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    background-color: #eafbf0;
+}
+
+.completed span {
+    text-decoration: line-through;
+}
+
+.counter {
+    width: calc(100% - 10px);
+    max-width: 600px;
+    padding: 16px;
+    border: 1px solid #dce4f0;
+    border-radius: 12px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.counter-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-block: 8px;
+}
+
+.counter output {
+    min-width: 2ch;
+    color: #1e293b;
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 5px 12px;
+    color: #1e293b;
+}
+
+.progress progress {
+    flex: 1;
+    min-width: 80px;
+    accent-color: #087cfa;
+}
+
+.empty-state,
+.storage-error {
+    margin: 12px 5px;
+    color: #1e293b;
+}
+
+form {
+    width: calc(100% - 10px);
+    max-width: 600px;
+    margin: 5px 5px;
+    display: flex;
+    gap: 8px;
+}
+
+form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce4f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgb(30 41 59 / 6%);
+    font-size: 16px;
+}
+
+form button,
+.counter button {
+    padding: 12px 16px;
+    background-color: #087cfa;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgb(30 41 59 / 6%);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 2s;
+}
+
+form button {
+    flex-shrink: 0;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+form button:not(:disabled):hover,
+.counter button:not(:disabled):hover {
+    background-color: #0056b3;
+}
+form button:active {
+    transform: scale(0.98);
+}
+
+
+.edit-form {
+    width: 100%;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.edit-form input {
+    flex: 1 1 160px;
+}
+
+.item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.item-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.item-actions .edit-btn {
+    color: #1e293b;
+    background-color: #eaf2ff;
+}
+
+.item-actions .edit-btn:hover {
+    background-color: #dce4f0;
+}
+
+.delete-btn {
+    background-color: #ff4d4f;
+    color: #ffffff;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #d9363e;
+}
+.delete-btn:active {
+    transform: scale(0.90);
+}
+
+
+footer {
+    display: flex;
+    padding: 0.5vh 1vw;
+    min-width: 100%;
+    background-color:  #eaf2ff;
+    border-top: 5px solid #dce4f0;
+}
+

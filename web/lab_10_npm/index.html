@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Счётчик и список дел</title>
+    <link rel="icon" href="./todo-icon.png" type="image/png">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <header>
+            <img :src="taskIcon" alt="" width="50" height="50">
+            <h1>Счётчик и список дел</h1>
+        </header>
+
+        <main>
+            <section class="counter">
+                <h2>Счётчик</h2>
+                <div class="counter-controls">
+                    <button type="button" @click="count--">−</button>
+                    <output>{{ count }}</output>
+                    <button type="button" @click="count++">+</button>
+                </div>
+                <button type="button" :disabled="count === 0" @click="count = 0">Сбросить</button>
+            </section>
+
+            <section class="todo">
+                <h2>Список дел</h2>
+
+                <ul v-if="tasks.length" class="container">
+                    <todo-item v-for="task in tasks" :key="task.id" :task="task"
+                        @toggle="toggleTask" @edit="editTask" @remove="removeTask"></todo-item>
+                </ul>
+                <p v-else class="empty-state">Список пуст. Добавьте первую задачу.</p>
+
+                <div class="progress">
+                    <progress v-if="tasks.length" :value="doneCount" :max="tasks.length"></progress>
+                    <p>Выполнено {{ doneCount }} из {{ tasks.length }}.
+                        Осталось задач: {{ tasks.length - doneCount }}</p>
+                </div>
+
+                <form id="todo-form" @submit.prevent="addTask">
+                    <input id="todo-input" type="text" v-model.trim="taskTitle"
+                        placeholder="Добавьте задачу" :maxlength="maxTaskTitleLength" autocomplete="off" required>
+                    <button type="submit" :disabled="!taskTitle">Добавить</button>
+                </form>
+                <p v-if="storageError" class="storage-error">{{ storageError }}</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Лабораторная работа № 10</p>
+        </footer>
+    </div>
+    <template id="todo-item-template">
+        <li class="item" :class="{ completed: task.done }" @click.self="$emit('toggle', task.id)">
+            <form v-if="isEditing" class="edit-form" @submit.prevent="saveEdit" @keydown.esc.prevent="cancelEdit">
+                <input ref="editInput" type="text" v-model.trim="draftTitle"
+                    :maxlength="maxTaskTitleLength" autocomplete="off" required>
+                <div class="item-actions">
+                    <button type="submit" :disabled="!draftTitle">Сохранить</button>
+                    <button type="button" class="edit-btn" @click="cancelEdit">Отмена</button>
+                </div>
+            </form>
+            <template v-else>
+                <label class="item-label">
+                    <input type="checkbox" :checked="task.done" @change="$emit('toggle', task.id)">
+                    <span>{{ task.title }}</span>
+                </label>
+                <div class="item-actions">
+                    <button ref="editButton" class="edit-btn" type="button" @click="startEdit">Редактировать</button>
+                    <button class="delete-btn" type="button" @click="$emit('remove', task.id)">Удалить</button>
+                </div>
+            </template>
+        </li>
+    </template>
+</body>
+</html>
